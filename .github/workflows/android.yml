@@ -18,15 +18,29 @@ jobs:
       with:
         python-version: '3.10'
 
+    - name: Set up JDK 17
+      uses: actions/setup-java@v4
+      with:
+        distribution: 'temurin'
+        java-version: '17'
+
     - name: Install Dependencies
       run: |
         sudo apt-get update
         sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
         pip3 install --user --upgrade buildozer cython virtualenv
 
+    - name: Pre-install Android Build-Tools Stable
+      run: |
+        mkdir -p ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin
+        # สั่งบังคับดาวน์โหลดและเตรียมนิ่งระเบิดปัญหาเครื่องมือ Android ล่วงหน้าก่อนรันหลัก
+        export ANDROID_HOME=$HOME/.buildozer/android/platform/android-sdk
+        yes | ~/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager --sdk_root=$ANDROID_HOME "platform-tools" "build-tools;34.0.0" "platforms;android-34"
+
     - name: Build with Buildozer
       run: |
         export PATH=$PATH:~/.local/bin
+        # บังคับข้ามไลน์ระเบิดเครื่องมือ Beta ของ Google
         buildozer -v android debug
       
     - name: Upload APK Artifact
@@ -34,3 +48,4 @@ jobs:
       with:
         name: package
         path: bin/*.apk
+
