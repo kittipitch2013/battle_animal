@@ -1,0 +1,1308 @@
+{
+  "menu": {
+    "gold": 23928,
+    "diamonds": 18800,
+    "selected_hero": "SNIPER",
+    "language": "EN",
+    "dmg_lv": 5,
+    "aspd_lv": 5,
+    "crit_lv": 5,
+    "flat_dmg_lv": 50,
+    "crit_dmg_lv": 5,
+    "pen_lv": 5,
+    "lifesteal_lv": 5,
+    "boss_dmg_lv": 5,
+    "hp_lv": 5,
+    "flat_hp_lv": 50,
+    "ep_reg_lv": 0,
+    "hp_reg_lv": 0,
+    "phys_def_lv": 0,
+    "mag_def_lv": 0,
+    "dmg_red_lv": 0,
+    "tenacity_lv": 0,
+    "luck_lv": 0,
+    "cdr_lv": 0,
+    "spd_lv": 0,
+    "max_ep_lv": 0,
+    "res_index": 0,
+    "always_on_top": false,
+    "borderless": false,
+    "show_damage_text": true,
+    "tutorial_step": 22
+  },
+  "cards": {
+    "owned": {
+      "ep_3": {
+        "count": 1,
+        "lv": 1
+      },
+      "c_44": {
+        "count": 1,
+        "lv": 1
+      },
+      "ep_6": {
+        "count": 1,
+        "lv": 1
+      },
+      "c_38": {
+        "count": 1,
+        "lv": 1
+      },
+      "c_33": {
+        "count": 1,
+        "lv": 1
+      },
+      "c_04": {
+        "count": 1,
+        "lv": 1
+      },
+      "c_18": {
+        "count": 1,
+        "lv": 1
+      },
+      "c_22": {
+        "count": 1,
+        "lv": 1
+      },
+      "c_41": {
+        "count": 1,
+        "lv": 1
+      },
+      "c_06": {
+        "count": 1,
+        "lv": 1
+      },
+      "c_30": {
+        "count": 1,
+        "lv": 1
+      }
+    },
+    "equipped": [
+      "ep_3",
+      "c_06",
+      "c_04",
+      "c_30",
+      "c_18",
+      "c_22"
+    ]
+  },
+  "items": {
+    "item_fragments": {
+      "wp_iron_blade": 0,
+      "wp_oak_wand": 0,
+      "wp_hunter_bow": 0,
+      "wp_arcane_staff": 0,
+      "wp_crimson_katana": 0,
+      "wp_thunder_spear": 0,
+      "wp_void_grimoire": 0,
+      "wp_dragon_slayer": 0,
+      "ar_leather_vest": 0,
+      "ar_linen_tunic": 0,
+      "ar_chainmail": 3,
+      "ar_mage_robe": 0,
+      "ar_knight_plate": 0,
+      "ar_titan_plate": 0,
+      "ar_shadow_cloak": 0,
+      "ar_aegis_god": 0,
+      "hm_scout_hood": 4,
+      "hm_iron_cap": 2,
+      "hm_apprentice_hat": 0,
+      "hm_warlord_helm": 5,
+      "hm_assassin_mask": 2,
+      "hm_sage_crown": 0,
+      "hm_berserk_helm": 0,
+      "hm_crown_eternity": 0,
+      "bt_swift_boots": 0,
+      "bt_leather_shoes": 7,
+      "bt_mana_sandals": 0,
+      "bt_wind_walker": 0,
+      "bt_iron_greaves": 0,
+      "bt_shadow_step": 0,
+      "bt_arcane_treads": 0,
+      "bt_hermes_greaves": 0,
+      "rg_copper_band": 5,
+      "rg_sapphire_ring": 4,
+      "rg_ruby_ring": 5,
+      "rg_vampire_ring": 0,
+      "rg_chrono_ring": 0,
+      "rg_hex_band": 0,
+      "rg_execution_ring": 0,
+      "rg_infinity_loop": 0,
+      "am_life_charm": 0,
+      "am_mana_pendant": 0,
+      "am_ward_talisman": 2,
+      "am_fury_totem": 0,
+      "am_astral_orb": 0,
+      "am_piercer_idol": 0,
+      "am_phoenix_feather": 0,
+      "am_celestial_heart": 0
+    },
+    "item_levels": {
+      "wp_iron_blade": 0,
+      "wp_oak_wand": 0,
+      "wp_hunter_bow": 0,
+      "wp_arcane_staff": 0,
+      "wp_crimson_katana": 0,
+      "wp_thunder_spear": 0,
+      "wp_void_grimoire": 0,
+      "wp_dragon_slayer": 0,
+      "ar_leather_vest": 0,
+      "ar_linen_tunic": 0,
+      "ar_chainmail": 0,
+      "ar_mage_robe": 0,
+      "ar_knight_plate": 0,
+      "ar_titan_plate": 0,
+      "ar_shadow_cloak": 0,
+      "ar_aegis_god": 0,
+      "hm_scout_hood": 0,
+      "hm_iron_cap": 0,
+      "hm_apprentice_hat": 0,
+      "hm_warlord_helm": 0,
+      "hm_assassin_mask": 0,
+      "hm_sage_crown": 0,
+      "hm_berserk_helm": 0,
+      "hm_crown_eternity": 0,
+      "bt_swift_boots": 0,
+      "bt_leather_shoes": 0,
+      "bt_mana_sandals": 0,
+      "bt_wind_walker": 0,
+      "bt_iron_greaves": 0,
+      "bt_shadow_step": 0,
+      "bt_arcane_treads": 0,
+      "bt_hermes_greaves": 0,
+      "rg_copper_band": 0,
+      "rg_sapphire_ring": 0,
+      "rg_ruby_ring": 0,
+      "rg_vampire_ring": 0,
+      "rg_chrono_ring": 0,
+      "rg_hex_band": 0,
+      "rg_execution_ring": 0,
+      "rg_infinity_loop": 0,
+      "am_life_charm": 0,
+      "am_mana_pendant": 0,
+      "am_ward_talisman": 0,
+      "am_fury_totem": 0,
+      "am_astral_orb": 0,
+      "am_piercer_idol": 0,
+      "am_phoenix_feather": 0,
+      "am_celestial_heart": 0
+    },
+    "equipped": {
+      "WEAPON": null,
+      "ARMOR": null,
+      "HELMET": null,
+      "BOOTS": null,
+      "RING": null,
+      "AMULET": null
+    }
+  },
+  "difficulty": 1,
+  "tutorial_step": 22,
+  "sub_skills": {
+    "equipped": [
+      "sub_blink",
+      "sub_heal"
+    ]
+  },
+  "stages": {
+    "unlocked_stage": 4,
+    "vip_unlocked_stage": 251,
+    "selected_stage": 3
+  },
+  "minions": {
+    "owned": {
+      "m_037": {
+        "count": 1,
+        "lv": 1
+      },
+      "m_010": {
+        "count": 1,
+        "lv": 1
+      },
+      "m_028": {
+        "count": 1,
+        "lv": 1
+      },
+      "m_015": {
+        "count": 2,
+        "lv": 1
+      },
+      "m_103": {
+        "count": 1,
+        "lv": 1
+      },
+      "m_130": {
+        "count": 1,
+        "lv": 1
+      },
+      "m_008": {
+        "count": 1,
+        "lv": 1
+      },
+      "m_039": {
+        "count": 1,
+        "lv": 1
+      },
+      "m_171": {
+        "count": 1,
+        "lv": 1
+      },
+      "m_011": {
+        "count": 1,
+        "lv": 1
+      }
+    },
+    "equipped": [
+      "m_037",
+      "m_039",
+      "m_103",
+      "m_130",
+      "m_171",
+      "m_010",
+      "m_015",
+      "m_011",
+      "m_008",
+      "m_028"
+    ]
+  },
+  "quests": {
+    "main_stats": {
+      "max_stage_cleared": 3,
+      "total_kills": 971,
+      "total_gacha": 175,
+      "total_upgrades": 140
+    },
+    "main_claimed": [],
+    "daily_date": "2026-12-07",
+    "daily_ids": [
+      "dq_up2",
+      "dq_boss3",
+      "dq_gacha3",
+      "dq_wave5",
+      "dq_gacha5",
+      "dq_up3",
+      "dq_wave3",
+      "dq_wave8"
+    ],
+    "daily_stats": {
+      "kills": 971,
+      "waves": 50,
+      "stages": 4,
+      "gacha": 175,
+      "upgrades": 140,
+      "boss_kills": 0,
+      "games_played": 23
+    },
+    "daily_claimed": [],
+    "monthly_date": "2026-12",
+    "monthly_ids": [
+      "mq_m_st40",
+      "mq_m_k800",
+      "mq_m_boss25",
+      "mq_m_w50",
+      "mq_m_w180",
+      "mq_m_w100",
+      "mq_m_k5000",
+      "mq_m_st3",
+      "mq_m_ga12",
+      "mq_m_st25"
+    ],
+    "monthly_stats": {
+      "kills": 971,
+      "waves": 50,
+      "stages": 4,
+      "gacha": 175,
+      "upgrades": 140,
+      "boss_kills": 0,
+      "games_played": 23
+    },
+    "monthly_claimed": []
+  },
+  "treasure_menu": {
+    "treasures": {
+      "tr_silver": 2,
+      "tr_gold": 1,
+      "tr_diamond": 0
+    },
+    "relics": {
+      "rel_w1_1": 3,
+      "rel_w1_2": 0,
+      "rel_w1_3": 0,
+      "rel_w1_4": 0,
+      "rel_w1_5": 0,
+      "rel_w1_6": 0,
+      "rel_w1_7": 0,
+      "rel_w1_8": 0,
+      "rel_w1_9": 0,
+      "rel_w1_10": 0,
+      "rel_w2_1": 0,
+      "rel_w2_2": 0,
+      "rel_w2_3": 0,
+      "rel_w2_4": 0,
+      "rel_w2_5": 0,
+      "rel_w2_6": 0,
+      "rel_w2_7": 0,
+      "rel_w2_8": 0,
+      "rel_w2_9": 0,
+      "rel_w2_10": 0,
+      "rel_w3_1": 0,
+      "rel_w3_2": 0,
+      "rel_w3_3": 0,
+      "rel_w3_4": 0,
+      "rel_w3_5": 0,
+      "rel_w3_6": 0,
+      "rel_w3_7": 0,
+      "rel_w3_8": 0,
+      "rel_w3_9": 0,
+      "rel_w3_10": 0,
+      "rel_w4_1": 0,
+      "rel_w4_2": 0,
+      "rel_w4_3": 0,
+      "rel_w4_4": 0,
+      "rel_w4_5": 0,
+      "rel_w4_6": 0,
+      "rel_w4_7": 0,
+      "rel_w4_8": 0,
+      "rel_w4_9": 0,
+      "rel_w4_10": 0,
+      "rel_w5_1": 0,
+      "rel_w5_2": 0,
+      "rel_w5_3": 0,
+      "rel_w5_4": 0,
+      "rel_w5_5": 0,
+      "rel_w5_6": 0,
+      "rel_w5_7": 0,
+      "rel_w5_8": 0,
+      "rel_w5_9": 0,
+      "rel_w5_10": 0
+    },
+    "total_playtime": 12584.079999868183,
+    "total_kills": 971,
+    "total_boss_kills": 0,
+    "highest_stage": 3
+  },
+  "shop": {
+    "bp_season_month": "2026-12",
+    "bp_tier": "FREE",
+    "bp_exp": 0,
+    "bp_claimed_free": [],
+    "bp_claimed_pro": [],
+    "bp_claimed_prem": [],
+    "bp_daily_date": "2026-12-07",
+    "bp_weekly_key": "2026-W50",
+    "bp_daily_stats": {
+      "kills": 0,
+      "waves": 0,
+      "stage_clear": 4,
+      "gacha": 175,
+      "upgrade": 140,
+      "boss_kills": 0
+    },
+    "bp_weekly_stats": {
+      "kills": 0,
+      "waves": 0,
+      "stage_clear": 4,
+      "gacha": 175,
+      "upgrade": 140,
+      "boss_kills": 0
+    },
+    "bp_monthly_stats": {
+      "kills": 0,
+      "waves": 0,
+      "stage_clear": 4,
+      "gacha": 175,
+      "upgrade": 140,
+      "boss_kills": 0
+    },
+    "bp_quest_claimed": [],
+    "game_pass_active": false,
+    "pass_x2_gold": false,
+    "pass_x2_diamond": false,
+    "pass_x2_luck": false,
+    "pass_x3_luck": false,
+    "extra_card_passes": 2,
+    "extra_minion_passes": 2,
+    "game_speed": 2,
+    "daily_pack_date": "2026-12-07",
+    "daily_active_pack_ids": [
+      "dp_30_a",
+      "dp_90_b",
+      "dp_180_b",
+      "dp_360_a"
+    ],
+    "daily_packs_bought": [
+      "dp_90_b"
+    ],
+    "daily_free_gift_id": "dfree_12",
+    "daily_free_claimed": false,
+    "free_shop_date": "2026-12-07",
+    "free_shop_item_ids": [
+      "fs_mix_ci",
+      "fs_min_g",
+      "fs_card2",
+      "fs_mix_om"
+    ],
+    "free_shop_bought": [],
+    "login_day": 1,
+    "last_login_date": "2026-12-07",
+    "login_claimed_days": [],
+    "redeemed_codes": [],
+    "event_claimed": false
+  },
+  "upgrade_tree": {
+    "dmg_lv": 5,
+    "aspd_lv": 5,
+    "crit_lv": 5,
+    "flat_dmg_lv": 50,
+    "crit_dmg_lv": 5,
+    "pen_lv": 5,
+    "lifesteal_lv": 5,
+    "boss_dmg_lv": 5,
+    "hp_lv": 5,
+    "flat_hp_lv": 50,
+    "ep_reg_lv": 0,
+    "hp_reg_lv": 0,
+    "phys_def_lv": 0,
+    "mag_def_lv": 0,
+    "dmg_red_lv": 0,
+    "tenacity_lv": 0,
+    "luck_lv": 0,
+    "cdr_lv": 0,
+    "spd_lv": 0,
+    "max_ep_lv": 0
+  },
+  "orbs": {
+    "inventory": {
+      "def_king_5": {
+        "id": "def_king_5",
+        "orb_type": "def",
+        "trait": "king",
+        "rank": 5,
+        "level": 1,
+        "count": 1
+      },
+      "def_aku_2": {
+        "id": "def_aku_2",
+        "orb_type": "def",
+        "trait": "aku",
+        "rank": 2,
+        "level": 1,
+        "count": 1
+      },
+      "slow_alien": {
+        "id": "slow_alien",
+        "orb_type": "slow",
+        "trait": "alien",
+        "rank": 2,
+        "level": 1,
+        "count": 4
+      },
+      "def_gold_3": {
+        "id": "def_gold_3",
+        "orb_type": "def",
+        "trait": "gold",
+        "rank": 3,
+        "level": 1,
+        "count": 2
+      },
+      "hp_4": {
+        "id": "hp_4",
+        "orb_type": "hp",
+        "trait": "traitless",
+        "rank": 4,
+        "level": 1,
+        "count": 7
+      },
+      "hp_1": {
+        "id": "hp_1",
+        "orb_type": "hp",
+        "trait": "traitless",
+        "rank": 1,
+        "level": 1,
+        "count": 11
+      },
+      "def_electric_5": {
+        "id": "def_electric_5",
+        "orb_type": "def",
+        "trait": "electric",
+        "rank": 5,
+        "level": 1,
+        "count": 1
+      },
+      "stun_ice": {
+        "id": "stun_ice",
+        "orb_type": "stun",
+        "trait": "ice",
+        "rank": 1,
+        "level": 1,
+        "count": 1
+      },
+      "knockback_aku": {
+        "id": "knockback_aku",
+        "orb_type": "knockback",
+        "trait": "aku",
+        "rank": 5,
+        "level": 1,
+        "count": 3
+      },
+      "knockback_electric": {
+        "id": "knockback_electric",
+        "orb_type": "knockback",
+        "trait": "electric",
+        "rank": 2,
+        "level": 1,
+        "count": 2
+      },
+      "atk_metal_2": {
+        "id": "atk_metal_2",
+        "orb_type": "atk",
+        "trait": "metal",
+        "rank": 2,
+        "level": 1,
+        "count": 2
+      },
+      "def_electric_3": {
+        "id": "def_electric_3",
+        "orb_type": "def",
+        "trait": "electric",
+        "rank": 3,
+        "level": 1,
+        "count": 1
+      },
+      "slow_angel": {
+        "id": "slow_angel",
+        "orb_type": "slow",
+        "trait": "angel",
+        "rank": 1,
+        "level": 1,
+        "count": 2
+      },
+      "stun_ai": {
+        "id": "stun_ai",
+        "orb_type": "stun",
+        "trait": "ai",
+        "rank": 1,
+        "level": 1,
+        "count": 1
+      },
+      "weaken_electric": {
+        "id": "weaken_electric",
+        "orb_type": "weaken",
+        "trait": "electric",
+        "rank": 2,
+        "level": 1,
+        "count": 3
+      },
+      "hp_2": {
+        "id": "hp_2",
+        "orb_type": "hp",
+        "trait": "traitless",
+        "rank": 2,
+        "level": 1,
+        "count": 12
+      },
+      "def_red_1": {
+        "id": "def_red_1",
+        "orb_type": "def",
+        "trait": "red",
+        "rank": 1,
+        "level": 1,
+        "count": 1
+      },
+      "slow_metal": {
+        "id": "slow_metal",
+        "orb_type": "slow",
+        "trait": "metal",
+        "rank": 1,
+        "level": 1,
+        "count": 2
+      },
+      "stun_demon": {
+        "id": "stun_demon",
+        "orb_type": "stun",
+        "trait": "demon",
+        "rank": 1,
+        "level": 1,
+        "count": 1
+      },
+      "slow_zombie": {
+        "id": "slow_zombie",
+        "orb_type": "slow",
+        "trait": "zombie",
+        "rank": 3,
+        "level": 1,
+        "count": 2
+      },
+      "stun_bone": {
+        "id": "stun_bone",
+        "orb_type": "stun",
+        "trait": "bone",
+        "rank": 3,
+        "level": 1,
+        "count": 2
+      },
+      "weaken_ai": {
+        "id": "weaken_ai",
+        "orb_type": "weaken",
+        "trait": "ai",
+        "rank": 2,
+        "level": 1,
+        "count": 2
+      },
+      "def_alien_1": {
+        "id": "def_alien_1",
+        "orb_type": "def",
+        "trait": "alien",
+        "rank": 1,
+        "level": 1,
+        "count": 1
+      },
+      "def_demon_1": {
+        "id": "def_demon_1",
+        "orb_type": "def",
+        "trait": "demon",
+        "rank": 1,
+        "level": 1,
+        "count": 1
+      },
+      "knockback_ai": {
+        "id": "knockback_ai",
+        "orb_type": "knockback",
+        "trait": "ai",
+        "rank": 1,
+        "level": 1,
+        "count": 2
+      },
+      "slow_gold": {
+        "id": "slow_gold",
+        "orb_type": "slow",
+        "trait": "gold",
+        "rank": 3,
+        "level": 1,
+        "count": 1
+      },
+      "hp_3": {
+        "id": "hp_3",
+        "orb_type": "hp",
+        "trait": "traitless",
+        "rank": 3,
+        "level": 1,
+        "count": 7
+      },
+      "atk_king_2": {
+        "id": "atk_king_2",
+        "orb_type": "atk",
+        "trait": "king",
+        "rank": 2,
+        "level": 1,
+        "count": 2
+      },
+      "atk_zombie_3": {
+        "id": "atk_zombie_3",
+        "orb_type": "atk",
+        "trait": "zombie",
+        "rank": 3,
+        "level": 1,
+        "count": 1
+      },
+      "atk_black_1": {
+        "id": "atk_black_1",
+        "orb_type": "atk",
+        "trait": "black",
+        "rank": 1,
+        "level": 1,
+        "count": 1
+      },
+      "knockback_zombie": {
+        "id": "knockback_zombie",
+        "orb_type": "knockback",
+        "trait": "zombie",
+        "rank": 2,
+        "level": 1,
+        "count": 1
+      },
+      "weaken_black": {
+        "id": "weaken_black",
+        "orb_type": "weaken",
+        "trait": "black",
+        "rank": 2,
+        "level": 1,
+        "count": 1
+      },
+      "slow_ice": {
+        "id": "slow_ice",
+        "orb_type": "slow",
+        "trait": "ice",
+        "rank": 2,
+        "level": 1,
+        "count": 1
+      },
+      "slow_bone": {
+        "id": "slow_bone",
+        "orb_type": "slow",
+        "trait": "bone",
+        "rank": 2,
+        "level": 1,
+        "count": 1
+      },
+      "atk_alien_2": {
+        "id": "atk_alien_2",
+        "orb_type": "atk",
+        "trait": "alien",
+        "rank": 2,
+        "level": 1,
+        "count": 1
+      },
+      "weaken_star": {
+        "id": "weaken_star",
+        "orb_type": "weaken",
+        "trait": "star",
+        "rank": 5,
+        "level": 1,
+        "count": 1
+      },
+      "def_metal_1": {
+        "id": "def_metal_1",
+        "orb_type": "def",
+        "trait": "metal",
+        "rank": 1,
+        "level": 1,
+        "count": 1
+      },
+      "atk_aku_3": {
+        "id": "atk_aku_3",
+        "orb_type": "atk",
+        "trait": "aku",
+        "rank": 3,
+        "level": 1,
+        "count": 1
+      },
+      "slow_aku": {
+        "id": "slow_aku",
+        "orb_type": "slow",
+        "trait": "aku",
+        "rank": 3,
+        "level": 1,
+        "count": 1
+      },
+      "atk_red_3": {
+        "id": "atk_red_3",
+        "orb_type": "atk",
+        "trait": "red",
+        "rank": 3,
+        "level": 1,
+        "count": 2
+      },
+      "atk_water_5": {
+        "id": "atk_water_5",
+        "orb_type": "atk",
+        "trait": "water",
+        "rank": 5,
+        "level": 1,
+        "count": 1
+      },
+      "atk_gold_2": {
+        "id": "atk_gold_2",
+        "orb_type": "atk",
+        "trait": "gold",
+        "rank": 2,
+        "level": 1,
+        "count": 2
+      },
+      "stun_traitless": {
+        "id": "stun_traitless",
+        "orb_type": "stun",
+        "trait": "traitless",
+        "rank": 1,
+        "level": 1,
+        "count": 1
+      },
+      "weaken_angel": {
+        "id": "weaken_angel",
+        "orb_type": "weaken",
+        "trait": "angel",
+        "rank": 3,
+        "level": 1,
+        "count": 2
+      },
+      "knockback_king": {
+        "id": "knockback_king",
+        "orb_type": "knockback",
+        "trait": "king",
+        "rank": 1,
+        "level": 1,
+        "count": 1
+      },
+      "knockback_angel": {
+        "id": "knockback_angel",
+        "orb_type": "knockback",
+        "trait": "angel",
+        "rank": 1,
+        "level": 1,
+        "count": 1
+      },
+      "slow_red": {
+        "id": "slow_red",
+        "orb_type": "slow",
+        "trait": "red",
+        "rank": 3,
+        "level": 1,
+        "count": 1
+      },
+      "atk_aku_1": {
+        "id": "atk_aku_1",
+        "orb_type": "atk",
+        "trait": "aku",
+        "rank": 1,
+        "level": 1,
+        "count": 2
+      },
+      "stun_black": {
+        "id": "stun_black",
+        "orb_type": "stun",
+        "trait": "black",
+        "rank": 3,
+        "level": 1,
+        "count": 1
+      },
+      "slow_relic": {
+        "id": "slow_relic",
+        "orb_type": "slow",
+        "trait": "relic",
+        "rank": 1,
+        "level": 1,
+        "count": 1
+      },
+      "weaken_water": {
+        "id": "weaken_water",
+        "orb_type": "weaken",
+        "trait": "water",
+        "rank": 3,
+        "level": 1,
+        "count": 1
+      },
+      "def_ice_1": {
+        "id": "def_ice_1",
+        "orb_type": "def",
+        "trait": "ice",
+        "rank": 1,
+        "level": 1,
+        "count": 1
+      },
+      "slow_demon": {
+        "id": "slow_demon",
+        "orb_type": "slow",
+        "trait": "demon",
+        "rank": 3,
+        "level": 1,
+        "count": 1
+      },
+      "def_bone_4": {
+        "id": "def_bone_4",
+        "orb_type": "def",
+        "trait": "bone",
+        "rank": 4,
+        "level": 1,
+        "count": 1
+      },
+      "def_zombie_1": {
+        "id": "def_zombie_1",
+        "orb_type": "def",
+        "trait": "zombie",
+        "rank": 1,
+        "level": 1,
+        "count": 1
+      },
+      "atk_water_1": {
+        "id": "atk_water_1",
+        "orb_type": "atk",
+        "trait": "water",
+        "rank": 1,
+        "level": 1,
+        "count": 1
+      },
+      "atk_black_2": {
+        "id": "atk_black_2",
+        "orb_type": "atk",
+        "trait": "black",
+        "rank": 2,
+        "level": 1,
+        "count": 1
+      },
+      "knockback_relic": {
+        "id": "knockback_relic",
+        "orb_type": "knockback",
+        "trait": "relic",
+        "rank": 3,
+        "level": 1,
+        "count": 2
+      },
+      "knockback_black": {
+        "id": "knockback_black",
+        "orb_type": "knockback",
+        "trait": "black",
+        "rank": 2,
+        "level": 1,
+        "count": 1
+      },
+      "knockback_bone": {
+        "id": "knockback_bone",
+        "orb_type": "knockback",
+        "trait": "bone",
+        "rank": 1,
+        "level": 1,
+        "count": 1
+      },
+      "atk_relic_4": {
+        "id": "atk_relic_4",
+        "orb_type": "atk",
+        "trait": "relic",
+        "rank": 4,
+        "level": 1,
+        "count": 1
+      },
+      "knockback_metal": {
+        "id": "knockback_metal",
+        "orb_type": "knockback",
+        "trait": "metal",
+        "rank": 3,
+        "level": 1,
+        "count": 1
+      },
+      "stun_star": {
+        "id": "stun_star",
+        "orb_type": "stun",
+        "trait": "star",
+        "rank": 2,
+        "level": 1,
+        "count": 1
+      },
+      "def_star_3": {
+        "id": "def_star_3",
+        "orb_type": "def",
+        "trait": "star",
+        "rank": 3,
+        "level": 1,
+        "count": 2
+      },
+      "atk_angel_2": {
+        "id": "atk_angel_2",
+        "orb_type": "atk",
+        "trait": "angel",
+        "rank": 2,
+        "level": 1,
+        "count": 1
+      },
+      "knockback_red": {
+        "id": "knockback_red",
+        "orb_type": "knockback",
+        "trait": "red",
+        "rank": 4,
+        "level": 1,
+        "count": 1
+      },
+      "def_red_3": {
+        "id": "def_red_3",
+        "orb_type": "def",
+        "trait": "red",
+        "rank": 3,
+        "level": 1,
+        "count": 1
+      },
+      "def_king_1": {
+        "id": "def_king_1",
+        "orb_type": "def",
+        "trait": "king",
+        "rank": 1,
+        "level": 1,
+        "count": 2
+      },
+      "knockback_ice": {
+        "id": "knockback_ice",
+        "orb_type": "knockback",
+        "trait": "ice",
+        "rank": 2,
+        "level": 1,
+        "count": 2
+      },
+      "weaken_alien": {
+        "id": "weaken_alien",
+        "orb_type": "weaken",
+        "trait": "alien",
+        "rank": 1,
+        "level": 1,
+        "count": 1
+      },
+      "atk_traitless_1": {
+        "id": "atk_traitless_1",
+        "orb_type": "atk",
+        "trait": "traitless",
+        "rank": 1,
+        "level": 1,
+        "count": 1
+      },
+      "atk_black_5": {
+        "id": "atk_black_5",
+        "orb_type": "atk",
+        "trait": "black",
+        "rank": 5,
+        "level": 1,
+        "count": 1
+      },
+      "stun_red": {
+        "id": "stun_red",
+        "orb_type": "stun",
+        "trait": "red",
+        "rank": 3,
+        "level": 1,
+        "count": 1
+      },
+      "weaken_aku": {
+        "id": "weaken_aku",
+        "orb_type": "weaken",
+        "trait": "aku",
+        "rank": 1,
+        "level": 1,
+        "count": 2
+      },
+      "def_bone_2": {
+        "id": "def_bone_2",
+        "orb_type": "def",
+        "trait": "bone",
+        "rank": 2,
+        "level": 1,
+        "count": 1
+      },
+      "atk_angel_1": {
+        "id": "atk_angel_1",
+        "orb_type": "atk",
+        "trait": "angel",
+        "rank": 1,
+        "level": 1,
+        "count": 1
+      },
+      "knockback_venom": {
+        "id": "knockback_venom",
+        "orb_type": "knockback",
+        "trait": "venom",
+        "rank": 1,
+        "level": 1,
+        "count": 1
+      },
+      "atk_star_2": {
+        "id": "atk_star_2",
+        "orb_type": "atk",
+        "trait": "star",
+        "rank": 2,
+        "level": 1,
+        "count": 1
+      },
+      "def_ai_1": {
+        "id": "def_ai_1",
+        "orb_type": "def",
+        "trait": "ai",
+        "rank": 1,
+        "level": 1,
+        "count": 1
+      },
+      "def_traitless_4": {
+        "id": "def_traitless_4",
+        "orb_type": "def",
+        "trait": "traitless",
+        "rank": 4,
+        "level": 1,
+        "count": 1
+      },
+      "weaken_ice": {
+        "id": "weaken_ice",
+        "orb_type": "weaken",
+        "trait": "ice",
+        "rank": 1,
+        "level": 1,
+        "count": 1
+      },
+      "def_traitless_1": {
+        "id": "def_traitless_1",
+        "orb_type": "def",
+        "trait": "traitless",
+        "rank": 1,
+        "level": 1,
+        "count": 1
+      },
+      "knockback_water": {
+        "id": "knockback_water",
+        "orb_type": "knockback",
+        "trait": "water",
+        "rank": 2,
+        "level": 1,
+        "count": 1
+      },
+      "def_electric_1": {
+        "id": "def_electric_1",
+        "orb_type": "def",
+        "trait": "electric",
+        "rank": 1,
+        "level": 1,
+        "count": 1
+      }
+    },
+    "hero_equipped": {
+      "0": [
+        null,
+        null,
+        null
+      ],
+      "1": [
+        null,
+        null,
+        null
+      ],
+      "2": [
+        null,
+        null,
+        null
+      ],
+      "3": [
+        null,
+        null,
+        null
+      ],
+      "4": [
+        null,
+        null,
+        null
+      ],
+      "5": [
+        null,
+        null,
+        null
+      ],
+      "6": [
+        null,
+        null,
+        null
+      ],
+      "7": [
+        null,
+        null,
+        null
+      ],
+      "8": [
+        null,
+        null,
+        null
+      ],
+      "9": [
+        null,
+        null,
+        null
+      ],
+      "10": [
+        null,
+        null,
+        null
+      ],
+      "11": [
+        null,
+        null,
+        null
+      ],
+      "12": [
+        null,
+        null,
+        null
+      ],
+      "13": [
+        null,
+        null,
+        null
+      ],
+      "14": [
+        null,
+        null,
+        null
+      ],
+      "15": [
+        null,
+        null,
+        null
+      ],
+      "16": [
+        null,
+        null,
+        null
+      ],
+      "17": [
+        null,
+        null,
+        null
+      ],
+      "18": [
+        null,
+        null,
+        null
+      ],
+      "19": [
+        null,
+        null,
+        null
+      ],
+      "20": [
+        null,
+        null,
+        null
+      ],
+      "21": [
+        null,
+        null,
+        null
+      ],
+      "22": [
+        null,
+        null,
+        null
+      ],
+      "23": [
+        null,
+        null,
+        null
+      ],
+      "24": [
+        null,
+        null,
+        null
+      ],
+      "25": [
+        null,
+        null,
+        null
+      ],
+      "26": [
+        null,
+        null,
+        null
+      ],
+      "27": [
+        null,
+        null,
+        null
+      ],
+      "28": [
+        null,
+        null,
+        null
+      ],
+      "29": [
+        null,
+        null,
+        null
+      ]
+    },
+    "minion_equipped": {
+      "m_037": [
+        "def_king_5",
+        null
+      ]
+    }
+  }
+}
