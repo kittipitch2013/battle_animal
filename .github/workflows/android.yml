@@ -34,15 +34,25 @@ jobs:
       run: |
         echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > my-release-key.keystore
 
+    # === เพิ่มขั้นตอนนี้เพื่อแก้ปัญหา Aidl not found ===
+    - name: Pre-configure Android SDK Path for Aidl
+      run: |
+        # สร้างโฟลเดอร์โครงสร้างรอไว้ เพื่อให้ Buildozer ดาวน์โหลดลงจุดที่เราเตรียมทำลิงก์ไว้
+        mkdir -p ~/.buildozer/android/platform/android-sdk/build-tools/34.0.0/
+        mkdir -p ~/.buildozer/android/platform/android-sdk/tools/
+        
+        # เชื่อมพอร์ตเสมือนเพื่อให้ระบบมองเห็นไฟล์ aidl ไม่ว่าจะวิ่งหาจากโฟลเดอร์ไหน
+        ln -sf ~/.buildozer/android/platform/android-sdk/build-tools/34.0.0/aidl ~/.buildozer/android/platform/android-sdk/tools/aidl
+
     - name: Build and Sign with Buildozer
       env:
-        # ส่งค่า Environment เพื่อให้ Buildozer นำคีย์ไป Sign แอปตอนรัน release
         P4A_RELEASE_KEYSTORE: my-release-key.keystore
         P4A_RELEASE_KEYSTORE_PASSWD: ${{ secrets.KEYSTORE_PASSWORD }}
         P4A_RELEASE_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         P4A_RELEASE_KEY_PASSWD: ${{ secrets.KEY_PASSWORD }}
       run: |
         export PATH=$PATH:~/.local/bin
+        # รันคำสั่งบิลด์ตามปกติ ตัวแปรแก้ปัญหาด้านบนจะทำงานร่วมด้วยอัตโนมัติ
         buildozer -v android release
 
     - name: Upload Signed AAB Artifact
