@@ -30,15 +30,23 @@ jobs:
         sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
         pip3 install --user --upgrade buildozer cython virtualenv
 
-    - name: Build with Buildozer
+    - name: Decode Keystore File
+      run: |
+        echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > my-release-key.keystore
+
+    - name: Build and Sign with Buildozer
+      env:
+        # ส่งค่า Environment เพื่อให้ Buildozer นำคีย์ไป Sign แอปตอนรัน release
+        P4A_RELEASE_KEYSTORE: my-release-key.keystore
+        P4A_RELEASE_KEYSTORE_PASSWD: ${{ secrets.KEYSTORE_PASSWORD }}
+        P4A_RELEASE_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        P4A_RELEASE_KEY_PASSWD: ${{ secrets.KEY_PASSWORD }}
       run: |
         export PATH=$PATH:~/.local/bin
-        # เปลี่ยนเป็น release เพื่อแปลงโค้ดสำหรับส่งขึ้น Google Play Store
         buildozer -v android release
 
-    # เปลี่ยนจากการเก็บแค่ .apk เป็นการเก็บไฟล์ .aab ด้วย (Google Play บังคับใช้ .aab)
-    - name: Upload Artifacts
+    - name: Upload Signed AAB Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: android-package
-        path: bin/*
+        name: battle-animal-release
+        path: bin/*.aab
