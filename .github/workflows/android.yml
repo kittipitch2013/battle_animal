@@ -27,9 +27,9 @@ jobs:
     - name: Install Dependencies
       run: |
         sudo apt-get update
-        # เพิ่มการติดตั้ง aidl แท้จากฝั่งระบบปฏิบัติการ Ubuntu ทันที
         sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev aidl
-        pip3 install --user --upgrade buildozer cython virtualenv
+        # เจาะจงติดตั้งเวอร์ชัน Cython ให้ตรงกับสเปกเครื่องมือคอมไพล์
+        pip3 install --user --upgrade "cython<3" virtualenv buildozer
 
     - name: Decode Keystore File
       run: |
@@ -43,25 +43,18 @@ jobs:
         P4A_RELEASE_KEY_PASSWD: ${{ secrets.KEY_PASSWORD }}
         PATH: /home/runner/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
       run: |
-        # 1. รันเตรียมดึงข้อมูลเบื้องต้นรอบแรก (ตัดรอบ Error ให้ข้ามต่อทันที)
+        # เคลียร์ข้อมูลขยะเก่าๆ ของโปรเจกต์ก่อนเริ่มรันใหม่
+        buildozer android clean || true
+        
+        # รันสเต็ปดาวน์โหลดแกน SDK
         buildozer android release || true
         
-        # 2. จัดการแฮกจำลองโครงสร้าง ยัดไฟล์ aidl ไปอุดรอยรั่วทุกโฟลเดอร์ของ Build SDK ตัวที่มีโอกาสเรียกใช้
-        mkdir -p $HOME/.buildozer/android/platform/android-sdk/build-tools/34.0.0/
-        mkdir -p $HOME/.buildozer/android/platform/android-sdk/build-tools/33.0.0/
-        mkdir -p $HOME/.buildozer/android/platform/android-sdk/tools/
+        # ฝังรากฐานตัวแก้ระบบ Aidl อุดรอยรั่ว Android 34 SDK
+        mkdir -p $HOME/.buildozer/android/platform/android-sdk/tools
+        ln -sf $HOME/.buildozer/android/platform/android-sdk/build-tools/34.0.0/aidl $HOME/.buildozer/android/platform/android-sdk/tools/aidl
+        cp /usr/bin/aidl $HOME/.buildozer/android/platform/android-sdk/tools/aidl || true
         
-        # คัดลอกระบบไฟล์ aidl จากระบบแกนกลาง Ubuntu ฝังตรงลงรากลึก
-        cp /usr/bin/aidl $HOME/.buildozer/android/platform/android-sdk/build-tools/34.0.0/aidl
-        cp /usr/bin/aidl $HOME/.buildozer/android/platform/android-sdk/build-tools/33.0.0/aidl
-        cp /usr/bin/aidl $HOME/.buildozer/android/platform/android-sdk/tools/aidl
-        
-        # ให้สิทธิ์ความปลอดภัยสำหรับเปิดการทำงานสคริปต์
-        chmod +x $HOME/.buildozer/android/platform/android-sdk/build-tools/34.0.0/aidl
-        chmod +x $HOME/.buildozer/android/platform/android-sdk/build-tools/33.0.0/aidl
-        chmod +x $HOME/.buildozer/android/platform/android-sdk/tools/aidl
-        
-        # 3. รันคำสั่งแปลงรหัส Release ซ้ำอีกครั้ง ระบบจะวิ่งดึงคีย์ไฟล์ที่เราแอบวางฝังไว้ไปทำงานต่อจนเสร็จสิ้น
+        # สั่งบิลด์คำสั่งใหญ่บีบอัดโค้ดออกเป็นไฟล์ .aab ตัวเต็ม
         buildozer -v android release
 
     - name: Upload Signed AAB Artifact
