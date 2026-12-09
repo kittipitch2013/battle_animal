@@ -28,15 +28,20 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev aidl
-        # *** ปรับบรรทัดนี้เพื่อบังคับติดตั้ง Cython เวอร์ชันเสถียรลงเครื่อง Container ***
         pip3 install --user --upgrade "cython==0.29.37" virtualenv buildozer
 
     - name: Decode Keystore File
       run: |
-        echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > my-release-key.keystore
+        # ตรวจสอบและแปลงข้อความคีย์ลับจาก GitHub Secrets ออกมาเป็นไฟล์จริงในระบบจำลอง
+        if [ -z "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" ]; then
+          echo "⚠️คำเตือน: ไม่พบตัวแปร ANDROID_KEYSTORE_BASE64 ใน GitHub Secretsแอปอาจบิลด์เป็น Unsigned"
+        else
+          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > my-release-key.keystore
+        fi
 
     - name: Build and Sign with Buildozer
       env:
+        # ดึงรหัสผ่านและ Alias จากคลังความลับหลักของ GitHub
         P4A_RELEASE_KEYSTORE: my-release-key.keystore
         P4A_RELEASE_KEYSTORE_PASSWD: ${{ secrets.KEYSTORE_PASSWORD }}
         P4A_RELEASE_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
@@ -45,7 +50,7 @@ jobs:
         buildozer android clean || true
         buildozer android release || true
         
-        # === 🛠️ ขั้นตอนแก้ปัญหาเครื่องมือ AIDL ทุกเวอร์ชัน ===
+        # === ขั้นตอนปราบสยบปัญหาเครื่องมือ AIDL ทุกเวอร์ชัน ===
         mkdir -p $HOME/.buildozer/android/platform/android-sdk/build-tools/38.0.0rc1/
         mkdir -p $HOME/.buildozer/android/platform/android-sdk/build-tools/34.0.0/
         mkdir -p $HOME/.buildozer/android/platform/android-sdk/tools/
@@ -60,7 +65,7 @@ jobs:
         
         export PATH=$PATH:$HOME/.local/bin:/usr/bin
         
-        # รันคำสั่งแปลงรหัสรอบสมบูรณ์
+        # รันคำสั่งแปลงไฟล์เป็นชุดติดตั้งตัวเต็มส่งตรงขึ้น Google Play Store
         buildozer -v android release
 
     - name: Upload Signed AAB Artifact
