@@ -6,7 +6,7 @@ source.dir = .
 source.include_exts = py,png,jpg,wav,mp3,ogg,ttf,json
 version = 1.0.0
 
-# 1. เปลี่ยนล็อกเวอร์ชัน Cython เป็นตระกูล 0.29 เพื่อแก้ปัญหาคอมไพล์กราฟิก Kivy ค้าง
+# ล็อกเวอร์ชัน Cython เป็นตระกูล 0.29 เพื่อแก้ปัญหาคอมไพล์โค้ดกราฟิก Kivy ค้าง
 requirements = python3,kivy==2.3.0,cython==0.29.37,pyjnius,android
 
 orientation = landscape
@@ -21,7 +21,7 @@ android.release_artifact = aab
 android.archs = arm64-v8a
 android.accept_sdk_license = True
 
-# 2. บังคับตัดชุดคำสั่งจำลอง PC (idlelib) ที่ทำระบบค้างในด่านล่าสุดออกไปให้หมด
+# บังคับตัดชุดคำสั่งจำลอง PC (idlelib) ที่ทำให้การรันก่อนหน้านี้เกิดค้างช่วงท้ายออกไป
 android.exclude_packages = tkinter,idlelib,test,unittest
 
 [buildozer]
