@@ -28,29 +28,31 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev aidl
+        # บังคับติดตั้ง Cython เวอร์ชันเสถียรตระกูล 0.29 บนระบบเซิร์ฟเวอร์หลัก
         pip3 install --user --upgrade "cython==0.29.37" virtualenv buildozer
 
     - name: Decode Keystore File
       run: |
-        # ตรวจสอบและแปลงข้อความคีย์ลับจาก GitHub Secrets ออกมาเป็นไฟล์จริงในระบบจำลอง
         if [ -z "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" ]; then
-          echo "⚠️คำเตือน: ไม่พบตัวแปร ANDROID_KEYSTORE_BASE64 ใน GitHub Secretsแอปอาจบิลด์เป็น Unsigned"
+          echo "⚠️ คำเตือน: ไม่พบตัวแปร ANDROID_KEYSTORE_BASE64 ใน GitHub Secrets"
         else
           echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > my-release-key.keystore
         fi
 
     - name: Build and Sign with Buildozer
       env:
-        # ดึงรหัสผ่านและ Alias จากคลังความลับหลักของ GitHub
         P4A_RELEASE_KEYSTORE: my-release-key.keystore
         P4A_RELEASE_KEYSTORE_PASSWD: ${{ secrets.KEYSTORE_PASSWORD }}
         P4A_RELEASE_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         P4A_RELEASE_KEY_PASSWD: ${{ secrets.KEY_PASSWORD }}
       run: |
+        # ล้างข้อมูลขยะเก่าออกก่อนเริ่มรันใหม่
         buildozer android clean || true
+        
+        # รันดาวน์โหลดเตรียมรากฐานรอบแรก
         buildozer android release || true
         
-        # === ขั้นตอนปราบสยบปัญหาเครื่องมือ AIDL ทุกเวอร์ชัน ===
+        # === 🛠️ ขั้นตอนแก้ปัญหาเครื่องมือ AIDL ทุกเวอร์ชัน (รวมถึงรุ่นแฝง 38.0.0rc1) ===
         mkdir -p $HOME/.buildozer/android/platform/android-sdk/build-tools/38.0.0rc1/
         mkdir -p $HOME/.buildozer/android/platform/android-sdk/build-tools/34.0.0/
         mkdir -p $HOME/.buildozer/android/platform/android-sdk/tools/
@@ -65,7 +67,7 @@ jobs:
         
         export PATH=$PATH:$HOME/.local/bin:/usr/bin
         
-        # รันคำสั่งแปลงไฟล์เป็นชุดติดตั้งตัวเต็มส่งตรงขึ้น Google Play Store
+        # สั่งคอมไพล์และแพ็กเกจเป็นไฟล์ .aab ตัวเต็มเพื่อนำเข้าสู่ Google Play Store
         buildozer -v android release
 
     - name: Upload Signed AAB Artifact
