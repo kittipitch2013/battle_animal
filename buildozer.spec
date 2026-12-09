@@ -6,7 +6,7 @@ source.dir = .
 source.include_exts = py,png,jpg,wav,mp3,ogg,ttf,json
 version = 1.0.0
 
-requirements = python3,kivy,pygame,pyjnius,android
+requirements = python3,kivy==2.3.0,cython==3.0.10,pyjnius,android
 
 orientation = landscape
 fullscreen = 1
