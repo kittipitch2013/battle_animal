@@ -27,9 +27,9 @@ jobs:
     - name: Install Dependencies
       run: |
         sudo apt-get update
-        # ติดตั้งแผงคอมไพล์และโปรแกรม aidl แท้ลงบน OS ของ Ubuntu ตรงๆ
         sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev aidl
-        pip3 install --user --upgrade "cython<3" virtualenv buildozer
+        # *** ปรับบรรทัดนี้เพื่อบังคับติดตั้ง Cython เวอร์ชันเสถียรลงเครื่อง Container ***
+        pip3 install --user --upgrade "cython==0.29.37" virtualenv buildozer
 
     - name: Decode Keystore File
       run: |
@@ -42,32 +42,25 @@ jobs:
         P4A_RELEASE_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         P4A_RELEASE_KEY_PASSWD: ${{ secrets.KEY_PASSWORD }}
       run: |
-        # เคลียร์ข้อมูลระบบเก่าออกให้หมดก่อน
         buildozer android clean || true
-        
-        # สั่งรันบิลด์รอบแรกเพื่อให้ Buildozer แตกโฟลเดอร์แกนหลักออกมาก่อน (ข้าม Error ถ้ามี)
         buildozer android release || true
         
-        # === 🛠️ ขั้นตอนมัดตราสังข์ปราบสยบปัญหา AIDL 38.0.0rc1 ===
-        # สร้างโฟลเดอร์ดักไว้ทุกรุ่นที่มีโอกาสเกิดขึ้น รวมถึงรุ่นปัญหา 38.0.0rc1 ทันที
+        # === 🛠️ ขั้นตอนแก้ปัญหาเครื่องมือ AIDL ทุกเวอร์ชัน ===
         mkdir -p $HOME/.buildozer/android/platform/android-sdk/build-tools/38.0.0rc1/
         mkdir -p $HOME/.buildozer/android/platform/android-sdk/build-tools/34.0.0/
         mkdir -p $HOME/.buildozer/android/platform/android-sdk/tools/
         
-        # คัดลอกโปรแกรม aidl ของเครื่อง Ubuntu แท้ กระจายไปอุดรูรั่วทุกโฟลเดอร์
         cp /usr/bin/aidl $HOME/.buildozer/android/platform/android-sdk/build-tools/38.0.0rc1/aidl
         cp /usr/bin/aidl $HOME/.buildozer/android/platform/android-sdk/build-tools/34.0.0/aidl
         cp /usr/bin/aidl $HOME/.buildozer/android/platform/android-sdk/tools/aidl
         
-        # เปิดสิทธิ์ใช้งานขั้นสูงให้กับทุกโฟลเดอร์ที่เราแอบยัดไฟล์ไว้
         chmod +x $HOME/.buildozer/android/platform/android-sdk/build-tools/38.0.0rc1/aidl
         chmod +x $HOME/.buildozer/android/platform/android-sdk/build-tools/34.0.0/aidl
         chmod +x $HOME/.buildozer/android/platform/android-sdk/tools/aidl
         
-        # ป้อนสิทธิ์ Path เสริมล่วงหน้าลงบนสคริปต์ใช้งานหลักก่อนกดรันคำสั่งใหญ่
         export PATH=$PATH:$HOME/.local/bin:/usr/bin
         
-        # สั่งรันคำสั่งสุดท้ายเพื่อแปลงโค้ดตัวเกม Battle Animal ออกเป็นไฟล์ .aab
+        # รันคำสั่งแปลงรหัสรอบสมบูรณ์
         buildozer -v android release
 
     - name: Upload Signed AAB Artifact
