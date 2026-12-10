@@ -61,7 +61,7 @@ android.accept_sdk_license = True
 android.archs = arm64-v8a
 
 # (An) Format used to package the app for Google Play Store (AAB)
-android.release_artifact = aab
+android.release_artifact = apk
 
 # (An) List of exclusion filters to prevent packaging PC modules
 # บังคับตัดชุดคำสั่งจำลอง PC (idlelib/tkinter) ที่ทำระบบค้างตอนรวมไฟล์ออกไป
