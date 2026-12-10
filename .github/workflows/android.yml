@@ -27,17 +27,28 @@ jobs:
     - name: Install Dependencies
       run: |
         sudo apt-get update
-        # ติดตั้งส่วนประกอบและเครื่องมือช่วยเหลือครบครัน
         sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev aidl
         pip3 install --user --upgrade "cython==0.29.37" virtualenv buildozer
 
-    - name: Build with Buildozer (Pygame Mode)
+    - name: Decode Keystore File
       run: |
-        # ล้างข้อมูลขยะแกนเก่าออกเพื่อสลับโหมดอย่างปลอดภัย
+        if [ -z "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" ]; then
+          echo "⚠️ คำเตือน: ไม่พบตัวแปร ANDROID_KEYSTORE_BASE64 ใน GitHub Secrets"
+        else
+          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > my-release-key.keystore
+        fi
+
+    - name: Build and Sign with Buildozer (Pygame Mode)
+      env:
+        P4A_RELEASE_KEYSTORE: my-release-key.keystore
+        P4A_RELEASE_KEYSTORE_PASSWD: ${{ secrets.KEYSTORE_PASSWORD }}
+        P4A_RELEASE_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        P4A_RELEASE_KEY_PASSWD: ${{ secrets.KEY_PASSWORD }}
+      run: |
         buildozer android clean || true
-        buildozer android debug || true
+        buildozer android release || true
         
-        # === ขั้นตอนปราบสยบปัญหาเครื่องมือ AIDL ทุกเวอร์ชัน ===
+        # === ขั้นตอนแก้ปัญหาเครื่องมือ AIDL ทุกเวอร์ชัน (รวมถึงรุ่นแฝง 38.0.0rc1) ===
         mkdir -p $HOME/.buildozer/android/platform/android-sdk/build-tools/38.0.0rc1/
         mkdir -p $HOME/.buildozer/android/platform/android-sdk/build-tools/34.0.0/
         mkdir -p $HOME/.buildozer/android/platform/android-sdk/tools/
@@ -52,11 +63,11 @@ jobs:
         
         export PATH=$PATH:$HOME/.local/bin:/usr/bin
         
-        # สั่งรันบิลด์ทดสอบระบบกราฟิกแกนหลัก
-        buildozer -v android debug
+        # สั่งรันบิลด์ตัวเต็มเพื่อออกไฟล์นำเข้าสโตร์ (.aab)
+        buildozer -v android release
 
-    - name: Upload APK Artifact
+    - name: Upload Signed AAB Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: battle-animal-debug
-        path: bin/*.apk
+        name: battle-animal-release
+        path: bin/*.aab
