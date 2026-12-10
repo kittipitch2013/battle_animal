@@ -20,7 +20,7 @@ version = 1.0.0
 
 # (An) Application requirements
 # ล็อกเวอร์ชัน Cython เป็น 0.29.37 เพื่อแก้ปัญหาคอมไพล์กราฟิก Kivy ค้างบน Android
-requirements = python3,kivy==2.3.0,cython==0.29.37,pyjnius,android
+requirements = python3,kivy==2.3.0,cython==0.29.37,pyjnius==1.6.1,android
 
 # (An) Supported orientations
 orientation = landscape
