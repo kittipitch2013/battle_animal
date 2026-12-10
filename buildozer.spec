@@ -12,8 +12,8 @@ requirements = python3,pygame==2.5.2,pyjnius==1.6.1,android
 orientation = landscape
 fullscreen = 1
 
-# บังคับระบบดึงรากฐานหน้าต่างประมวลผล (Bootstrap) ของสาย Pygame แท้แทน Kivy
-android.bootstrap = pygame
+# เปลี่ยนจาก pygame เป็น sdl2 เพื่อรองรับแกนคอมไพล์ของระบบ Python-for-Android ยุคใหม่
+android.bootstrap = sdl2
 
 android.permissions = INTERNET,com.android.vending.BILLING
 android.gradle_dependencies = com.android.billingclient:billing:6.2.1
