@@ -27,18 +27,17 @@ jobs:
     - name: Install Dependencies
       run: |
         sudo apt-get update
+        # ติดตั้งส่วนประกอบและเครื่องมือช่วยเหลือครบครัน
         sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev aidl
         pip3 install --user --upgrade "cython==0.29.37" virtualenv buildozer
 
-    - name: Build with Buildozer (Debug Mode)
+    - name: Build with Buildozer (Pygame Mode)
       run: |
-        # ล้างข้อมูลขยะเก่าออกก่อนเริ่มรันใหม่
+        # ล้างข้อมูลขยะแกนเก่าออกเพื่อสลับโหมดอย่างปลอดภัย
         buildozer android clean || true
-        
-        # รันดาวน์โหลดเตรียมรากฐานรอบแรก
         buildozer android debug || true
         
-        # === 🛠️ ขั้นตอนแก้ปัญหาเครื่องมือ AIDL ทุกเวอร์ชัน (รวมถึงรุ่นแฝง 38.0.0rc1) ===
+        # === ขั้นตอนปราบสยบปัญหาเครื่องมือ AIDL ทุกเวอร์ชัน ===
         mkdir -p $HOME/.buildozer/android/platform/android-sdk/build-tools/38.0.0rc1/
         mkdir -p $HOME/.buildozer/android/platform/android-sdk/build-tools/34.0.0/
         mkdir -p $HOME/.buildozer/android/platform/android-sdk/tools/
@@ -53,7 +52,7 @@ jobs:
         
         export PATH=$PATH:$HOME/.local/bin:/usr/bin
         
-        # เปลี่ยนเป็นคำสั่งบิลด์ตัวเทส ไม่ต้องป้อนรหัสคีย์ลับใดๆ
+        # สั่งรันบิลด์ทดสอบระบบกราฟิกแกนหลัก
         buildozer -v android debug
 
     - name: Upload APK Artifact
